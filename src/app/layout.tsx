@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { Container, InitColorSchemeScript, Toolbar } from "@mui/material";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import theme from "@/theme";
+import ModeSwitch from "@/componnents/ModeSwitch";
+import { TopBanner } from "@/componnents/TopBanner";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Appbar from "@/componnents/appBar/Appbar";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -23,9 +20,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="viewport" content="initial-scale=1, width=device-width" />
+      </head>
+      <body>
+        <InitColorSchemeScript attribute="class" />
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+          <ThemeProvider theme={theme}>
+            <CssBaseline />
+            {/* -- */}
+            <TopBanner />
+            <Appbar />
+            {/* <ModeSwitch /> */}
+
+            <Container>
+              <Toolbar /> {/* Empty Toolbar, just for spacing. Official way from MUI */}
+              {children}
+            </Container>
+            {/* -- */}
+          </ThemeProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );
