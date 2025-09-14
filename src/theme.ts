@@ -14,10 +14,10 @@ declare module "@mui/material/styles" {
   }
 
   interface Palette {
-    huise: Palette["primary"];
+    neutral: Palette["primary"];
   }
   interface PaletteOptions {
-    huise?: PaletteOptions["primary"];
+    neutral?: PaletteOptions["primary"];
   }
 }
 
@@ -45,11 +45,11 @@ const theme = createTheme({
           secondary: "#555555",
         },
 
-        huise: {
-          main: "pink",
-          dark: "crimson",
-          light: "salmon",
-          contrastText: "black",
+        neutral: {
+          main: "#555",
+          dark: "#555",
+          light: "#bbb",
+          contrastText: "#f9f",
         },
       },
     },
@@ -65,13 +65,14 @@ const theme = createTheme({
           secondary: "#aaaaaa",
         },
         primary: {
-          main: "#90caf9",
-          dark: "blue",
+          // main: "#90caf9",
+          main: "#41b1b5", // ok
         },
-        huise: {
+        secondary: { main: "#f9a812" }, // ok yellow is secondary
+        neutral: {
           main: "#555",
-          dark: "#222",
-          light: "#888",
+          dark: "#bbb",
+          light: "#555",
           contrastText: "#f9f",
         },
       },
@@ -83,7 +84,12 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: roboto.style.fontFamily,
-    // fontFamily: "var(--font-roboto)",
+    h2: {
+      fontWeight: 700, // bold
+    },
+    h3: {
+      fontWeight: 700,
+    },
   },
   components: {
     MuiAlert: {

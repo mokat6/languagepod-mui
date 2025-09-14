@@ -27,9 +27,9 @@ export const TopBanner = () => {
         aria-label="Top banner"
         sx={(theme) => ({
           width: "100%",
-          bgcolor: theme.vars?.palette.huise.main,
+          bgcolor: theme.vars?.palette.neutral.main,
 
-          // color: theme.vars?.palette.huise.contrastText,
+          // color: theme.vars?.palette.neutral.contrastText,
           display: "flex",
           alignItems: "center",
           px: 2,

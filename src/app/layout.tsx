@@ -34,10 +34,9 @@ export default function RootLayout({
             <Appbar />
             {/* <ModeSwitch /> */}
 
-            <Container>
-              <Toolbar /> {/* Empty Toolbar, just for spacing. Official way from MUI */}
-              {children}
-            </Container>
+            {/* <Container> */}
+            {children}
+            {/* </Container> */}
             {/* -- */}
           </ThemeProvider>
         </AppRouterCacheProvider>
