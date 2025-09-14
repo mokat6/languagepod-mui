@@ -32,6 +32,7 @@ const theme = createTheme({
         info: { main: "#909399" }, // ok
         primary: {
           main: "#01C7CE", // ok
+          contrastText: "#ff",
         },
         secondary: { main: "#f9a812" }, // ok yellow is secondary
 
@@ -66,7 +67,8 @@ const theme = createTheme({
         },
         primary: {
           // main: "#90caf9",
-          main: "#41b1b5", // ok
+          main: "#41b1b5", // ok TEAL
+          contrastText: "#ff",
         },
         secondary: { main: "#f9a812" }, // ok yellow is secondary
         neutral: {
@@ -106,14 +108,45 @@ const theme = createTheme({
         },
       },
     },
-    // MuiAppBar: {
-    //   styleOverrides: {
-    //     root: {
-    //       left: "default",
-    //       right: "default",
-    //     },
-    //   },
-    // },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: "none", // no all-caps
+          borderRadius: 10, // just an example
+        },
+      },
+      variants: [
+        // {
+        //   props: { variant: "contained" },
+        //   style: ({ theme }) => ({
+        //     // color: "#fff",
+        //     "&:hover": {
+        //       backgroundColor: theme.vars.palette.primary.light,
+        //     },
+        //   }),
+        // },
+        {
+          props: { variant: "outlined" },
+          style: {
+            color: "#4caf50",
+            "&:hover": {
+              backgroundColor: "rgba(76, 175, 80, 0.1)",
+              borderColor: "#388e3c",
+            },
+          },
+        },
+        {
+          props: { variant: "text" },
+          style: ({ theme }) => ({
+            color: theme.vars.palette.text.primary,
+            "&:hover": {
+              color: theme.vars.palette.primary.main,
+              backgroundColor: "transparent",
+            },
+          }),
+        },
+      ],
+    },
   },
 });
 

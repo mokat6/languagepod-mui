@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { Container, InitColorSchemeScript, Toolbar } from "@mui/material";
+import { InitColorSchemeScript } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import theme from "@/theme";
-import ModeSwitch from "@/componnents/ModeSwitch";
 import { TopBanner } from "@/componnents/TopBanner";
 import "./globals.css";
 import Appbar from "@/componnents/appBar/Appbar";

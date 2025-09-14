@@ -1,15 +1,10 @@
-"use client";
 import React from "react";
-import CommonButton from "../UI/CommonButton";
-import { Box, Button, Card, CardActions, CardContent, Container, SxProps, Theme, Typography } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { Box, Button, Container, Typography } from "@mui/material";
 import { BANNER_HEADING, BANNER_CTA_LABEL, BANNER_SUBHEADING } from "@/data/homepage";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 
 const Banner = () => {
   // const styles: Record<string, SxProps<Theme>> = { wrapper: (theme) => ({ bgcolor: theme.palette.neutral.main }) };
-
-  const theme = useTheme();
 
   const styles = {
     wrapper: {
@@ -56,7 +51,6 @@ const Banner = () => {
               flex: 1,
             }}
           >
-            {/* Learn conversational */}
             <Typography gutterBottom sx={{ typography: { xs: "h3", lg: "h2" } }} component="h2">
               {BANNER_HEADING.map((part, i) => (
                 <Box

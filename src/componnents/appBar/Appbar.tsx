@@ -3,20 +3,22 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AppBar, Box, Container, Toolbar } from "@mui/material";
-import CommonButton from "../UI/CommonButton";
+import { AppBar, Box, Button, Container } from "@mui/material";
+import { usePathname } from "next/navigation";
 
 const LOGO_WIDTH = 479;
 const LOGO_HEIGHT = 68;
 
 const MENU_BUTTONS = [
-  { url: "courses", label: "Courses" },
-  { url: "blog", label: "Blog" },
-  { url: "resources", label: "Resources" },
-  { url: "plans", label: "Plans" },
+  { url: "/courses", label: "Courses" },
+  { url: "/blog", label: "Blog" },
+  { url: "/resources", label: "Resources" },
+  { url: "/plans", label: "Plans" },
 ];
 
 const Appbar = () => {
+  const pathname = usePathname();
+
   return (
     <AppBar sx={{ position: "sticky" }}>
       <Container sx={{ px: { xs: 0, md: 3 } }}>
@@ -56,22 +58,36 @@ const Appbar = () => {
               bgcolor: { xs: "neutral.light", md: "transparent" },
             }}
           >
-            {MENU_BUTTONS.map((item) => (
-              <Link href={item.url} key={item.url}>
-                <CommonButton variant="nav">{item.label}</CommonButton>
-              </Link>
-            ))}
+            {MENU_BUTTONS.map((item) => {
+              const isCurPage = pathname === item.url;
+              const navBtnColor = {
+                xs: isCurPage ? "primary.main" : "neutral.dark",
+                md: isCurPage ? "primary.main" : "text.primary",
+              };
+
+              return (
+                <Button
+                  component={Link}
+                  href={item.url}
+                  key={item.url}
+                  size="large"
+                  sx={{ color: navBtnColor, fontWeight: { xs: 300, md: 600 } }}
+                >
+                  {item.label}
+                </Button>
+              );
+            })}
           </Box>
 
           {/* SIGN UP  */}
           <Box sx={{ display: "flex", gap: 8, order: { xs: 2, md: 3 }, mr: { xs: 3, md: 0 } }}>
             <Link href={"login"}>
-              <CommonButton variant="text">Log in</CommonButton>
+              <Button>Log in</Button>
             </Link>
             <Box sx={{ display: { xs: "none", lg: "inline" } }}>
-              <Link href={"signup"}>
-                <CommonButton variant="contained">Sign up for free</CommonButton>
-              </Link>
+              <Button component={Link} href="/signup" variant="contained">
+                Sign up
+              </Button>
             </Box>
           </Box>
         </Box>
