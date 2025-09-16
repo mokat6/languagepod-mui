@@ -1,5 +1,6 @@
 import Banner from "@/componnents/homepage/Banner";
 import ProjectData from "@/componnents/homepage/ProjectData";
+import WhyYoyo from "@/componnents/homepage/WhyYoyo";
 import { Stack } from "@mui/material";
 
 export default function Home() {
@@ -7,6 +8,7 @@ export default function Home() {
     <Stack spacing={8} py={8}>
       {/* <Banner /> */}
       <ProjectData />
+      <WhyYoyo />
     </Stack>
   );
 }

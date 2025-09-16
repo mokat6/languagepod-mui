@@ -27,12 +27,13 @@ const Banner = () => {
 
   return (
     <Box>
+      {/* Why Box? for background... beyond container */}
       <Container sx={styles.wrapper}>
         <Box display="flex" gap={7} flexDirection={{ xs: "column", md: "row-reverse" }}>
           <Box flex={1} display="flex" alignItems="center">
             {/* video */}
             <video
-              src="/landing.mp4" // relative to /public
+              src="/landing.mp4"
               playsInline
               controls
               controlsList="nodownload"
