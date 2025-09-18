@@ -1,14 +1,18 @@
 import Banner from "@/componnents/homepage/Banner";
 import ProjectData from "@/componnents/homepage/ProjectData";
+import SwiperPlay from "@/componnents/homepage/SwiperPlay";
 import WhyYoyo from "@/componnents/homepage/WhyYoyo";
 import { Stack } from "@mui/material";
 
 export default function Home() {
   return (
-    <Stack spacing={8} py={8}>
-      {/* <Banner /> */}
-      <ProjectData />
-      <WhyYoyo />
-    </Stack>
+    <>
+      <Stack spacing={8} py={8}>
+        {/* <Banner /> */}
+        <ProjectData />
+        <WhyYoyo />
+      </Stack>
+      {/* <SwiperPlay /> */}
+    </>
   );
 }

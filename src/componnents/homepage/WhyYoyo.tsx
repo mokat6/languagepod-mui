@@ -1,7 +1,10 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Box, Typography, List, ListItem, Container } from "@mui/material";
 import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
 
 const FEATURES = [
   {
@@ -27,55 +30,50 @@ const FEATURES = [
 ];
 
 export default function WhyYoyo() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  // autoplay effect
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % FEATURES.length);
-    }, 3000); // change every 3s
-    return () => clearInterval(id);
-  }, [paused]);
+  const [activeIndex, setActiveIndex] = React.useState(0);
 
   return (
     <Container sx={{ alignSelf: "center" }}>
-      <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" } }}>
-        {/* Left side = image */}
-        <Box
-          sx={{
-            flex: 1,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            p: 4,
-          }}
-        >
-          <Image
-            src={FEATURES[activeIndex].img}
-            alt={FEATURES[activeIndex].title}
-            style={{
-              maxWidth: "100%",
-              height: "auto",
-              transition: "transform 0.5s ease",
-            }}
-            width={1280}
-            height={1040}
-          />
+      <Box sx={{ display: "flex" }}>
+        {/* Left side = Swiper carousel */}
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Swiper
+            modules={[Autoplay]}
+            autoplay={{ delay: 3000, disableOnInteraction: false }}
+            loop
+            onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+            // style={{ width: "100%", height: "auto" }}
+            // style={{ width: "100%", maxWidth: "500px" }} // 👈 limit horizontal growth
+          >
+            {FEATURES.map((f, i) => (
+              <SwiperSlide key={i}>
+                <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                  <Image
+                    src={f.img}
+                    alt={f.title}
+                    width={1280}
+                    height={1040}
+                    style={{ width: "100%", height: "auto", maxWidth: "600px" }}
+                  />
+                  {/* Only visible on mobile */}
+                  <Box sx={{ display: { xs: "block", md: "none" }, mt: 2, textAlign: "center" }}>
+                    <Typography variant="h6">{f.title}</Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {f.text}
+                    </Typography>
+                  </Box>
+                </Box>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </Box>
 
-        {/* Right side = list */}
-        <Box sx={{ flex: 1, p: 4 }}>
+        {/* Right side = list, hidden on mobile */}
+        <Box sx={{ flex: 1, display: { xs: "none", md: "block" } }}>
           <List>
             {FEATURES.map((f, i) => (
               <ListItem
                 key={i}
-                onMouseEnter={() => {
-                  setActiveIndex(i);
-                  setPaused(true);
-                }}
-                onMouseLeave={() => setPaused(false)}
                 sx={{
                   cursor: "pointer",
                   flexDirection: "column",
@@ -83,6 +81,7 @@ export default function WhyYoyo() {
                   mb: 2,
                   bgcolor: i === activeIndex ? "grey.100" : "transparent",
                 }}
+                onMouseEnter={() => setActiveIndex(i)}
               >
                 <Typography variant="h6">{f.title}</Typography>
                 <Typography variant="body2" color="text.secondary">
