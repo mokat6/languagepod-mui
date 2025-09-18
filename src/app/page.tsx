@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
       <Stack spacing={8} py={8}>
-        {/* <Banner /> */}
+        <Banner />
         <ProjectData />
         <WhyYoyo />
       </Stack>

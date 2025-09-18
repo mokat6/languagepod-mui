@@ -52,7 +52,7 @@ const Banner = () => {
               flex: 1,
             }}
           >
-            <Typography gutterBottom sx={{ typography: { xs: "h3", lg: "h2" } }} component="h2">
+            <Typography gutterBottom sx={{ typography: { xs: "h3", lg: "h2" } }} component="h1">
               {BANNER_HEADING.map((part, i) => (
                 <Box
                   component="span"
