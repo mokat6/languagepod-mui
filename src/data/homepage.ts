@@ -39,3 +39,31 @@ export const WHY_YOYO_FEATURES = [
     img: "/why/4_pic_feature@2x.webp",
   },
 ];
+
+// how it work section
+
+export const HOWITWORK_TITLE = [
+  { text: "How ", break: false },
+  { text: "it works", accent: true },
+];
+
+export const HOWITWORK_DATA = [
+  {
+    id: 0,
+    title: "Watch",
+    image: "/how/1.webp",
+    text: "Each video lesson is only about 5 minutes long, but still packed with valuable insights and explanations that just make sense.",
+  },
+  {
+    id: 1,
+    title: "Practice",
+    image: "/how/2.webp",
+    text: "With Practice mode you can review the material covered in the lessons with flashcards, dialogues, listening & speaking exercises, lecture notes, and more.",
+  },
+  {
+    id: 2,
+    title: "Quiz",
+    image: "/how/3.webp",
+    text: "Each lesson ends with a ten question interactive quiz, letting you test your new knowledge and make sure it sticks.",
+  },
+];

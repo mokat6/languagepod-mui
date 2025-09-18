@@ -1,4 +1,5 @@
 import Banner from "@/componnents/homepage/Banner";
+import HowItWork from "@/componnents/homepage/HowItWork";
 import ProjectData from "@/componnents/homepage/ProjectData";
 import SwiperPlay from "@/componnents/homepage/SwiperPlay";
 import WhyYoyo from "@/componnents/homepage/WhyYoyo";
@@ -11,6 +12,7 @@ export default function Home() {
         <Banner />
         <ProjectData />
         <WhyYoyo />
+        <HowItWork />
       </Stack>
       {/* <SwiperPlay /> */}
     </>
