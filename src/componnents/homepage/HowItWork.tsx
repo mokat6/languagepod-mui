@@ -2,6 +2,7 @@ import { Box, Card, Container, Paper, Typography } from "@mui/material";
 import React from "react";
 import { HOWITWORK_TITLE, HOWITWORK_DATA } from "@/data/homepage";
 import Image from "next/image";
+import { richText } from "@/utilities/richText";
 const styles = {
   wrapper: {
     // bgcolor: theme.palette.neutral.main,
@@ -18,15 +19,7 @@ function HowItWork() {
     <Box sx={styles.wrapper}>
       <Container>
         <Typography variant="h1" sx={{ typography: { xs: "h3", lg: "h2" }, textAlign: "center", mb: 5 }}>
-          {HOWITWORK_TITLE.map((part, i) => (
-            <Box
-              component="span"
-              key={i}
-              sx={{ display: part.break ? "block" : "inline", ...(part.accent && { color: "secondary.main" }) }}
-            >
-              {part.text}
-            </Box>
-          ))}
+          {richText(HOWITWORK_TITLE)}
         </Typography>
 
         <Box sx={{ display: "flex", gap: { xs: 4, md: 10, lg: 13 }, flexDirection: { xs: "column", md: "row" } }}>

@@ -9,6 +9,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import { WHY_YOYO_FEATURES as FEATURES, WHY_YOYO_SUBTITLE, WHY_YOYO_TITLE } from "@/data/homepage";
+import { richText } from "@/utilities/richText";
 
 export default function WhyYoyo() {
   const [activeIndex, setActiveIndex] = React.useState(0);
@@ -27,16 +28,7 @@ export default function WhyYoyo() {
     <Container sx={{ alignSelf: "center" }}>
       <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, mb: 7 }}>
         <Typography variant="h1" sx={{ typography: { xs: "h3", lg: "h2" } }}>
-          {WHY_YOYO_TITLE.map((part, i) => (
-            // TODO: create utility function, input - array of text (break, accent), accent style, output - just text
-            <Box
-              component="span"
-              key={i}
-              sx={{ display: part.break ? "block" : "inline", ...(part.accent && { color: "secondary.main" }) }}
-            >
-              {part.text}
-            </Box>
-          ))}
+          {richText(WHY_YOYO_TITLE)}
         </Typography>
         <Typography variant="h5">{WHY_YOYO_SUBTITLE}</Typography>
       </Box>

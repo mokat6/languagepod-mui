@@ -67,3 +67,123 @@ export const HOWITWORK_DATA = [
     text: "Each lesson ends with a ten question interactive quiz, letting you test your new knowledge and make sure it sticks.",
   },
 ];
+
+// Learning Results
+
+export const RESULTS_TITLE = [
+  { text: "What you'll ", break: false },
+  { text: "learn", accent: true },
+];
+export const RESULTS_TITLE2 = "You will be able to…";
+
+export const MONTHS = [1, 6, 12, 24];
+
+export const RESULTS_MONTHS_BUBBLES = [
+  {
+    months: 1,
+    label: 1,
+    text: "Beginner Course",
+  },
+  {
+    months: 6,
+    label: 2,
+    text: "Character I Course",
+  },
+  {
+    months: 12,
+    label: 3,
+    text: "Intermediate Course",
+  },
+  {
+    months: 24,
+    label: 4,
+    text: "Character II Course",
+  },
+  {
+    months: 24,
+    label: 5,
+    text: "Upper Intermediate Course",
+  },
+  {
+    months: 24,
+    label: 6,
+    text: "Character Reader Course",
+  },
+];
+
+export const RESULTS_STATS = [
+  { label: "Videos", image: "/learn_results/1videos.webp", values: [73, 342, 541, 970] },
+  { label: "Flashcards", image: "/learn_results/1videos.webp", values: [646, 3299, 6558, 13590] },
+  { label: "Audios", image: "/learn_results/1videos.webp", values: [61, 150, 299, 480] },
+  { label: "Quiz Questions", image: "/learn_results/1videos.webp", values: [730, 3370, 5360, 9080] },
+];
+
+export const RESULTS_CARDS = [
+  {
+    title: "Speaking",
+    logo: "/learn_results/1speaking.webp",
+    bulletPoints: [
+      [
+        "Pronounce all possible pinyin sounds and 4 tones with ease",
+        "Go beyond simple introductions and handle basic topics",
+      ],
+      [
+        "Confidently and fluently speak basic conversational Chinese",
+        "Speak naturally like a native speaker, not an AI or textbook",
+      ],
+      [
+        "Speak the main ideas of a variety of topics and subjects fluently",
+        "Apply nearly 100 patterns to communicate complex ideas",
+      ],
+      [
+        "Produce clear, detailed speech on a wide range of subjects",
+        "Communicate with native Chinese speakers fluently",
+      ],
+    ],
+  },
+  {
+    title: "Listening",
+    logo: "/learn_results/2listening.webp",
+    bulletPoints: [
+      ["Understand all essential everyday Chinese", "Get used to real-world Chinese as it's really spoken"],
+      [
+        "Comprehend Chinese as it's spoken by real people in the real world",
+        "Understand real-world Chinese in more than 30 situations",
+      ],
+      ["Understand Chinese speech even at native speeds", "Comprehend longer, more complex conversation topics"],
+      [
+        "Understand complex Chinese text on both concrete and abstract topics",
+        "Comprehend longer, more complex conversation topics",
+      ],
+    ],
+  },
+  {
+    title: "Reading & Writing",
+    logo: "/learn_results/3readingwriting.webp",
+    bulletPoints: [
+      ["Recognize and spell any Chinese word using pinyin", "Type in Chinese using pinyin on your keyboard"],
+      [
+        "Recognize, understand, and type the most frequent 300 characters",
+        "Read up to 11% of characters needed for native-speaker life",
+      ],
+      [
+        "Recognize 600 words, phrases, and sentences formed with 300 characters",
+        "Comprehend and utilize 12% of words used by native-speakers",
+      ],
+      [
+        "Recognize 1200 words, phrases, and sentences formed with 600 characters",
+        "Comprehend and utilize about 24% of words used by native-speakers",
+      ],
+    ],
+  },
+  {
+    title: "Proficiency",
+    logo: "/learn_results/4proficiency.webp",
+    bulletPoints: [
+      ["Understand and utilize essential sentence structures", "Form your own simple sentences and express yourself"],
+      ["Roughly equivalent to 1 semester of college Level study", "Ready for Level 2 of the HSK test"],
+      ["Roughly equivalent to 2 semesters of college level study", "Ready for Level 3 of the HSK test"],
+      ["Roughly equivalent to 4 semesters of college level study", "90% ready for Level 4 of the HSK test"],
+    ],
+  },
+];

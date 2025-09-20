@@ -2,6 +2,7 @@ import React from "react";
 import { Box, Button, Container, Typography } from "@mui/material";
 import { BANNER_HEADING, BANNER_CTA_LABEL, BANNER_SUBHEADING } from "@/data/homepage";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import { richText } from "@/utilities/richText";
 
 const Banner = () => {
   // const styles: Record<string, SxProps<Theme>> = { wrapper: (theme) => ({ bgcolor: theme.palette.neutral.main }) };
@@ -53,15 +54,7 @@ const Banner = () => {
             }}
           >
             <Typography gutterBottom sx={{ typography: { xs: "h3", lg: "h2" } }} component="h1">
-              {BANNER_HEADING.map((part, i) => (
-                <Box
-                  component="span"
-                  key={i}
-                  sx={{ display: part.break ? "block" : "inline", ...(part.accent && styles.accentedSpan) }}
-                >
-                  {part.text}
-                </Box>
-              ))}
+              {richText(BANNER_HEADING, styles.accentedSpan)}
             </Typography>
             <Typography variant="body1" sx={{ color: "text.secondary", pb: 2 }}>
               {BANNER_SUBHEADING}
