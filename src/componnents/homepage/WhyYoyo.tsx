@@ -62,7 +62,6 @@ export default function WhyYoyo() {
             onSlideChange={(swiper) => {
               if (!isHovering) {
                 setActiveIndex(swiper.realIndex);
-                console.log("on slide change, and autoplay?.running is true");
               }
             }}
             onSwiper={(swiper) => (swiperRef.current = swiper)}

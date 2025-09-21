@@ -1,3 +1,4 @@
+import CountUp from "@/componnents/UI/CountUp";
 import { RESULTS_CARDS, RESULTS_STATS } from "@/data/homepage";
 import { Avatar, Box, Card, CardContent, CardHeader, List, ListItem, Paper, Typography } from "@mui/material";
 import Image from "next/image";
@@ -54,7 +55,7 @@ function Cards({ monthIndex }: { monthIndex: number }) {
             />
             <Box>
               <Typography sx={{ typography: "h4", fontWeight: 700, minWidth: "5ch" }}>
-                {stat.values[monthIndex]}
+                <CountUp duration={2000} target={stat.values[monthIndex]} />
               </Typography>
               <Typography sx={{ typography: "body2" }}>{stat.label}</Typography>
             </Box>

@@ -2,6 +2,7 @@
 import { Box, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import Divider from "@mui/material/Divider";
+import CountUp from "../UI/CountUp";
 
 const DATA = [
   {
@@ -35,31 +36,6 @@ const DATA = [
 ];
 
 function ProjectData() {
-  const [counts, setCounts] = useState(() => DATA.map(() => 0));
-
-  useEffect(() => {
-    const startTime = performance.now();
-
-    function step(now: number) {
-      let done = true;
-
-      setCounts(
-        DATA.map((item) => {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / item.duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-
-          if (progress < 1) done = false;
-          return Math.floor(item.count * eased);
-        })
-      );
-
-      if (!done) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-  }, []);
-
   return (
     <Box sx={{ display: "flex", bgcolor: "neutral.main", flexWrap: "wrap", justifyContent: "center" }}>
       {DATA.map((item, i) => {
@@ -79,7 +55,7 @@ function ProjectData() {
               }}
             >
               <Typography component="h1" sx={{ typography: { xs: "h4", md: "h3" } }}>
-                {counts[i]}
+                <CountUp target={item.count} duration={item.duration} />
                 {item.countSuffix}+
               </Typography>
               <Typography component="p" variant="body2">
