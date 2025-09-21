@@ -1,13 +1,15 @@
 "use client";
 import React, { useState } from "react";
-import { RESULTS_TITLE, MONTHS, RESULTS_TITLE2 } from "@/data/homepage";
-import { Box, Container, MenuItem, Select, Typography } from "@mui/material";
+import { RESULTS_TITLE, RESULTS_TITLE2, RESULTS_NOT_ALL } from "@/data/homepage";
+import { Box, Button, Container, MenuItem, Paper, Select, Typography, Link as MuiLink } from "@mui/material";
 import { richText } from "@/utilities/richText";
 import Bubbles from "./learnResults/Bubbles";
 import { RESULTS_MONTHS_BUBBLES } from "@/data/homepage";
 import MobileStats from "./learnResults/MobileStats";
 import Cards from "./learnResults/Cards";
 import SelectMonth from "./learnResults/SelectMonth";
+import Image from "next/image";
+import NextLink from "next/link";
 
 const styles = {
   wrapper: {
@@ -34,7 +36,8 @@ function LearnResults() {
             {richText(RESULTS_TITLE)}
           </Typography>
           <Typography component="div" sx={{ typography: "body1", textAlign: "center" }}>
-            I want to study <strong>30 minutes</strong> a day for <SelectMonth months={months} setMonths={setMonths} />
+            I want to study <strong>30 minutes</strong> a day for{" "}
+            <SelectMonth options={uniqueMonths} months={months} setMonths={setMonths} />
             months
           </Typography>
           <Box display={{ xs: "none", md: "block" }}>
@@ -47,6 +50,37 @@ function LearnResults() {
             <MobileStats monthIndex={monthIndex} />
           </Box>
           <Cards monthIndex={monthIndex} />
+
+          <Box sx={{ display: { xs: "none", md: "flex" }, justifyContent: "center", py: 5 }}>
+            <Button variant="contained" size="large" sx={{ fontSize: "1.5rem", px: 2, py: 1 }}>
+              Get started
+            </Button>
+          </Box>
+
+          <Box sx={{ display: { xs: "none", md: "flex" }, justifyContent: "space-between", alignItems: "center" }}>
+            <Typography sx={{ typography: "h4" }}>{RESULTS_NOT_ALL.title}</Typography>
+            {RESULTS_NOT_ALL.list.map((item, idx) => (
+              <Box key={idx} sx={{ maxWidth: 120, boxSizing: "content-box", textAlign: "center" }}>
+                <MuiLink
+                  component={NextLink}
+                  href={item.url}
+                  sx={{
+                    fontSize: 0,
+                  }}
+                >
+                  <Image
+                    alt="list item"
+                    src={item.logo}
+                    width={168}
+                    height={168}
+                    style={{ width: "80%", height: "auto", borderRadius: "50%" }}
+                  />
+
+                  <Typography sx={{ mt: 1 }}>{item.text}</Typography>
+                </MuiLink>
+              </Box>
+            ))}
+          </Box>
         </Box>
       </Container>
     </Box>

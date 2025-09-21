@@ -76,8 +76,6 @@ export const RESULTS_TITLE = [
 ];
 export const RESULTS_TITLE2 = "You will be able to...";
 
-export const MONTHS = [1, 6, 12, 24];
-
 export const RESULTS_MONTHS_BUBBLES = [
   {
     months: 1,
@@ -187,3 +185,34 @@ export const RESULTS_CARDS = [
     ],
   },
 ];
+
+export const RESULTS_NOT_ALL = {
+  title: "And that's not all!",
+  list: [
+    {
+      logo: "/learn_results/notall/icon1.webp",
+      text: "Pinyin Chart & Other Tools",
+      url: "/blog",
+    },
+    {
+      logo: "/learn_results/notall/icon2.webp",
+      text: "Chinese Grammar Series",
+      url: "",
+    },
+    {
+      logo: "/learn_results/notall/icon3.webp",
+      text: "How To Say Series",
+      url: "",
+    },
+    {
+      logo: "/learn_results/notall/icon4.webp",
+      text: "Downloadable Resources",
+      url: "",
+    },
+    {
+      logo: "/learn_results/notall/icon5.webp",
+      text: "Smart Mastery Tools",
+      url: "",
+    },
+  ],
+};

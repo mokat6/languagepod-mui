@@ -147,6 +147,20 @@ const theme = createTheme({
         },
       ],
     },
+    MuiLink: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          textDecoration: "none",
+          color: "inherit",
+          "&:hover": {
+            color: theme.vars.palette.primary.main,
+          },
+          "&:active": {
+            color: theme.vars.palette.primary.dark,
+          },
+        }),
+      },
+    },
   },
 });
 

@@ -1,13 +1,13 @@
-import { MONTHS } from "@/data/homepage";
 import { MenuItem, Select } from "@mui/material";
 import React from "react";
 
 type SelectMonth = {
   setMonths: React.Dispatch<React.SetStateAction<number>>;
   months: number;
+  options: number[];
 };
 
-function SelectMonth({ setMonths, months }: SelectMonth) {
+function SelectMonth({ setMonths, months, options }: SelectMonth) {
   return (
     <Select
       value={months}
@@ -25,8 +25,7 @@ function SelectMonth({ setMonths, months }: SelectMonth) {
         },
       }}
     >
-      {MONTHS.map((n) => (
-        // eslint-disable-next-line react/jsx-no-undef
+      {options.map((n) => (
         <MenuItem key={n} value={n}>
           {n}
         </MenuItem>
