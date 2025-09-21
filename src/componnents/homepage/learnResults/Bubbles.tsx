@@ -1,5 +1,5 @@
 "use client";
-import { Box } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import React, { useEffect, useRef } from "react";
 import { RESULTS_MONTHS_BUBBLES } from "@/data/homepage";
 
@@ -11,7 +11,7 @@ const BG_GREY = "linear-gradient(to bottom, #666, #ccc)";
 
 const totalMonths = RESULTS_MONTHS_BUBBLES.length;
 
-function NumberProgress({ months }: { months: number }) {
+function Bubbles({ months }: { months: number }) {
   const prevMonths = useRef(months);
 
   const monthIndex = RESULTS_MONTHS_BUBBLES.findLastIndex((bubble) => bubble.months === months);
@@ -33,43 +33,61 @@ function NumberProgress({ months }: { months: number }) {
         // border: "1px solid green",
         position: "relative",
         userSelect: "none",
+        mb: 10,
       }}
     >
       {RESULTS_MONTHS_BUBBLES.map((bubble, idx) => {
         return (
-          <Box
-            key={idx}
-            sx={(theme) => ({
-              position: "relative",
-              height: 80,
-              width: 80,
-              borderRadius: "50%",
-              background: idx === 0 ? BG_THIRD(theme.vars?.palette.primary.main) : BG_GREY,
-              backgroundBlendMode: "normal",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              fontSize: "4rem",
-            })}
-          >
-            {bubble.label}
+          <Box key={idx} sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             <Box
               sx={(theme) => ({
-                position: "absolute",
+                position: "relative",
+                height: 80,
+                width: 80,
                 borderRadius: "50%",
-                inset: 0,
+                background: idx === 0 ? BG_THIRD(theme.vars?.palette.primary.main) : BG_GREY,
+                backgroundBlendMode: "normal",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
                 fontSize: "4rem",
-                opacity: months === RESULTS_MONTHS_BUBBLES[0].months || months < bubble.months ? 0 : 1,
-                background: theme.vars?.palette.primary.main,
-                transition: `opacity 300ms`,
-                transitionDelay: `${progressDelay}ms`,
               })}
             >
-              ✔
+              {bubble.label}
+              <Box
+                sx={(theme) => ({
+                  position: "absolute",
+                  borderRadius: "50%",
+                  inset: 0,
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  fontSize: "4rem",
+                  opacity: months === RESULTS_MONTHS_BUBBLES[0].months || months < bubble.months ? 0 : 1,
+                  background: theme.vars?.palette.primary.main,
+                  transition: `opacity 300ms`,
+                  transitionDelay: `${progressDelay}ms`,
+                })}
+              >
+                ✔
+              </Box>
             </Box>
+            <Typography
+              sx={{
+                typography: "body2",
+                position: "absolute",
+                top: "110%",
+                textAlign: "center",
+                userSelect: "text",
+                fontWeight: bubble.months <= months ? 900 : 100,
+              }}
+            >
+              {bubble.text.split(" ").map((part, idx, arr) => (
+                <React.Fragment key={idx}>
+                  <span style={{ display: idx === arr.length - 1 ? "block" : "inline" }}> {part}</span>
+                </React.Fragment>
+              ))}
+            </Typography>
           </Box>
         );
       })}
@@ -78,7 +96,6 @@ function NumberProgress({ months }: { months: number }) {
           position: "absolute",
           inset: "0 120px",
           height: 0,
-          boxSizing: "border-box",
           marginY: "auto",
           borderTop: "10px dashed",
           borderColor: "neutral.main",
@@ -101,4 +118,4 @@ function NumberProgress({ months }: { months: number }) {
   );
 }
 
-export default NumberProgress;
+export default Bubbles;

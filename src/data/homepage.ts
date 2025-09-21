@@ -74,7 +74,7 @@ export const RESULTS_TITLE = [
   { text: "What you'll ", break: false },
   { text: "learn", accent: true },
 ];
-export const RESULTS_TITLE2 = "You will be able to…";
+export const RESULTS_TITLE2 = "You will be able to...";
 
 export const MONTHS = [1, 6, 12, 24];
 
@@ -112,10 +112,10 @@ export const RESULTS_MONTHS_BUBBLES = [
 ];
 
 export const RESULTS_STATS = [
-  { label: "Videos", image: "/learn_results/1videos.webp", values: [73, 342, 541, 970] },
-  { label: "Flashcards", image: "/learn_results/1videos.webp", values: [646, 3299, 6558, 13590] },
-  { label: "Audios", image: "/learn_results/1videos.webp", values: [61, 150, 299, 480] },
-  { label: "Quiz Questions", image: "/learn_results/1videos.webp", values: [730, 3370, 5360, 9080] },
+  { id: 0, label: "Videos", image: "/learn_results/1videos.webp", values: [73, 342, 541, 970] },
+  { id: 1, label: "Flashcards", image: "/learn_results/2flashcards.webp", values: [646, 3299, 6558, 13590] },
+  { id: 2, label: "Audios", image: "/learn_results/3audios.webp", values: [61, 150, 299, 480] },
+  { id: 3, label: "Quiz Questions", image: "/learn_results/4quiz.webp", values: [730, 3370, 5360, 9080] },
 ];
 
 export const RESULTS_CARDS = [
