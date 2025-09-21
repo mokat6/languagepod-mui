@@ -8,8 +8,7 @@ import { RESULTS_MONTHS_BUBBLES } from "@/data/homepage";
 import MobileStats from "./learnResults/MobileStats";
 import Cards from "./learnResults/Cards";
 import SelectMonth from "./learnResults/SelectMonth";
-import Image from "next/image";
-import NextLink from "next/link";
+import AndThatsNotAll from "./learnResults/AndThatsNotAll";
 
 const styles = {
   wrapper: {
@@ -56,31 +55,10 @@ function LearnResults() {
               Get started
             </Button>
           </Box>
+        </Box>
 
-          <Box sx={{ display: { xs: "none", md: "flex" }, justifyContent: "space-between", alignItems: "center" }}>
-            <Typography sx={{ typography: "h4" }}>{RESULTS_NOT_ALL.title}</Typography>
-            {RESULTS_NOT_ALL.list.map((item, idx) => (
-              <Box key={idx} sx={{ maxWidth: 120, boxSizing: "content-box", textAlign: "center" }}>
-                <MuiLink
-                  component={NextLink}
-                  href={item.url}
-                  sx={{
-                    fontSize: 0,
-                  }}
-                >
-                  <Image
-                    alt="list item"
-                    src={item.logo}
-                    width={168}
-                    height={168}
-                    style={{ width: "80%", height: "auto", borderRadius: "50%" }}
-                  />
-
-                  <Typography sx={{ mt: 1 }}>{item.text}</Typography>
-                </MuiLink>
-              </Box>
-            ))}
-          </Box>
+        <Box sx={{ xs: "none", md: "block" }}>
+          <AndThatsNotAll />
         </Box>
       </Container>
     </Box>
