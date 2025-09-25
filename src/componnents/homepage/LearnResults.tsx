@@ -34,20 +34,25 @@ function LearnResults() {
           <Typography variant="h1" sx={{ typography: { xs: "h3", lg: "h2" }, textAlign: "center", mb: 5 }}>
             {richText(RESULTS_TITLE)}
           </Typography>
+
           <Typography component="div" sx={{ typography: "body1", textAlign: "center" }}>
             I want to study <strong>30 minutes</strong> a day for{" "}
             <SelectMonth options={uniqueMonths} months={months} setMonths={setMonths} />
             months
           </Typography>
+
           <Box display={{ xs: "none", md: "block" }}>
             <Bubbles months={months} />
           </Box>
+
           <Typography component="h2" sx={{ typography: "h4", color: "primary.main", textAlign: "center" }}>
             {RESULTS_TITLE2}
           </Typography>
+
           <Box sx={{ display: { xs: "block", md: "none" } }}>
             <MobileStats monthIndex={monthIndex} />
           </Box>
+
           <Cards monthIndex={monthIndex} />
 
           <Box sx={{ display: { xs: "none", md: "flex" }, justifyContent: "center", py: 5 }}>
@@ -57,7 +62,7 @@ function LearnResults() {
           </Box>
         </Box>
 
-        <Box sx={{ xs: "none", md: "block" }}>
+        <Box sx={{ display: { xs: "none", md: "block" } }}>
           <AndThatsNotAll />
         </Box>
       </Container>

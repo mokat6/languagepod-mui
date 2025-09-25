@@ -1,4 +1,5 @@
 import Banner from "@/componnents/homepage/Banner";
+import Competition from "@/componnents/homepage/Competition";
 import HowItWork from "@/componnents/homepage/HowItWork";
 import LearnResults from "@/componnents/homepage/LearnResults";
 import ProjectData from "@/componnents/homepage/ProjectData";
@@ -10,11 +11,12 @@ export default function Home() {
   return (
     <>
       <Stack spacing={8} py={8}>
-        {/* <Banner /> */}
+        <Banner />
         {/* <ProjectData /> */}
-        {/* <WhyYoyo /> */}
+        <WhyYoyo />
         {/* <HowItWork /> */}
-        <LearnResults />
+        {/* <LearnResults /> */}
+        <Competition />
       </Stack>
       {/* <SwiperPlay /> */}
     </>
