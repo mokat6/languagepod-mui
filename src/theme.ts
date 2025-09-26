@@ -20,7 +20,11 @@ declare module "@mui/material/styles" {
     neutral?: PaletteOptions["primary"];
   }
 }
-
+declare module "@mui/material/Chip" {
+  interface ChipPropsColorOverrides {
+    neutral: true; // now "neutral" is allowed as a Chip color
+  }
+}
 const theme = createTheme({
   colorSchemes: {
     light: {
@@ -75,7 +79,7 @@ const theme = createTheme({
           main: "#555",
           dark: "#bbb",
           light: "#555",
-          contrastText: "#f9f",
+          contrastText: "#fff",
         },
       },
     },
@@ -160,6 +164,17 @@ const theme = createTheme({
           },
         }),
       },
+    },
+    MuiChip: {
+      variants: [
+        {
+          props: { color: "neutral" },
+          style: ({ theme }) => ({
+            backgroundColor: theme.vars.palette.neutral.main,
+            color: theme.vars.palette.neutral.contrastText,
+          }),
+        },
+      ],
     },
   },
 });
