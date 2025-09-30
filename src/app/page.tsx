@@ -12,12 +12,12 @@ export default function Home() {
   return (
     <>
       <Stack spacing={8} py={8}>
-        {/* <Banner /> */}
-        {/* <ProjectData /> */}
-        {/* <WhyYoyo /> */}
-        {/* <HowItWork /> */}
-        {/* <LearnResults /> */}
-        {/* <Competition /> */}
+        <Banner />
+        <ProjectData />
+        <WhyYoyo />
+        <HowItWork />
+        <LearnResults />
+        <Competition />
         <Testimonials />
       </Stack>
       {/* <SwiperPlay /> */}
