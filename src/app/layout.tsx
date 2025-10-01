@@ -7,6 +7,7 @@ import theme from "@/theme";
 import { TopBanner } from "@/componnents/TopBanner";
 import "./globals.css";
 import Appbar from "@/componnents/appBar/Appbar";
+import Footer from "@/componnents/footer/Footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -37,6 +38,7 @@ export default function RootLayout({
             {children}
             {/* </Container> */}
             {/* -- */}
+            <Footer />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

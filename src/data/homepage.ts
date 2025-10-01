@@ -224,3 +224,7 @@ export const COMPETITION = {
   heading1: "Stop wasting time on AI-built apps that don't work",
   text: "Get real results with Yoyo Chinese in a matter of WEEKS, not years! We don't rely on AI-generated dialogue. Instead we've spent the last 10+ years designing Yoyo Chinese so that it solves the most common problems that Chinese language learners face. If it's results you're looking for, you're in the right place!",
 };
+
+// --- Join us
+
+export const JOINUS_TITLE = "Join us and have fun learning Chinese!";
