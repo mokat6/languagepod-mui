@@ -76,8 +76,8 @@ const theme = createTheme({
         },
         secondary: { main: "#f9a812" }, // ok yellow is secondary
         neutral: {
-          main: "#555",
-          dark: "#bbb",
+          main: "#444",
+          dark: "#999",
           light: "#555",
           contrastText: "#fff",
         },
