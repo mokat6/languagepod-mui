@@ -1,15 +1,17 @@
 // app/blog/[slug]/page.tsx
-"use client";
-import React, { useEffect } from "react";
-import { Typography, Box } from "@mui/material";
+import React from "react";
 import BlogLayout from "../ManualLayout";
-import DiscountAd from "@/componnents/blog/DiscountAd";
-import NewsletterSignup from "@/componnents/blog/NewsletterSignup";
-import FreeLessons from "@/componnents/blog/FreeLessons";
-import FreeDownloads from "@/componnents/blog/FreeDownloads";
-import PopularPosts from "@/componnents/blog/PopularPosts";
+import { DiscountAd, NewsletterSignup, FreeLessons, FreeDownloads, PopularPosts } from "@/componnents/blog";
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
+import Article from "@/componnents/blog/Article";
+
+type BlogPostPageProps = {
+  params: { slug: string };
+};
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const { slug } = await params;
+
   const sidebarItems = (
     <>
       <DiscountAd height={1046} width={588} imgUrl="/discount_ad/tall.webp" />
@@ -22,10 +24,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
   return (
     <BlogLayout sidebarItems={sidebarItems}>
-      <Typography variant="h3" gutterBottom>
-        Blog Post: {params.slug}
-      </Typography>
-      <Typography>This is the content of the post.</Typography>
+      <Article slug={slug} />
     </BlogLayout>
   );
 }

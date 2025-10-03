@@ -6,6 +6,7 @@ import PopularPosts from "@/componnents/blog/PopularPosts";
 // import BlogCardList from "@/components/BlogCardList";
 import { BLOG_TITLE, BLOG_SUBTITLE } from "@/data/blog";
 import { richText } from "@/utilities/richText";
+import Link from "next/link";
 
 export default function BlogPage() {
   const sidebarItems = (
@@ -28,6 +29,7 @@ export default function BlogPage() {
         <Typography variant="h3" align="center" gutterBottom>
           Blog
         </Typography>
+        <Link href="/blog/25-common-chinese-idioms-part-1">First article click hurr</Link>
         {`<BlogCardList />`}
       </BlogLayout>
     </>
