@@ -9,6 +9,15 @@ type BlogPostPageProps = {
   params: { slug: string };
 };
 
+// export async function generateStaticParams() {
+//   // Example: load your list of blog posts (from filesystem, CMS, etc.)
+//   const slugs = ["25-common-chinese-idioms-part-1", "post-2", "post-3"];
+
+//   return slugs.map((slug) => ({
+//     slug,
+//   }));
+// }
+
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
 
