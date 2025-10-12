@@ -1,4 +1,3 @@
-// lib/dbApi.ts
 import { supabase } from "./supabaseClient";
 
 export interface Video {

@@ -1,4 +1,4 @@
-import { Box, Card, CardActionArea, CardContent, CardMedia, Container, Link, Typography } from "@mui/material";
+import { Box, Button, Card, CardActionArea, CardContent, CardMedia, Container, Link, Typography } from "@mui/material";
 import { dbApi } from "@/lib/dbApi";
 import NextLink from "next/link";
 
@@ -7,9 +7,11 @@ export default async function VideosPage() {
 
   return (
     <Container>
-      <Link href={"/video/upload"} component={NextLink} sx={{ color: "text.secondary" }}>
-        upload new
-      </Link>
+      <Box sx={{ p: 4 }}>
+        <Button href={"/video/upload"} component={NextLink} variant="contained">
+          upload new
+        </Button>
+      </Box>
       <Box sx={{ display: "flex", flexWrap: "wrap" }}>
         {videos.map((video) => (
           <Card key={video.id} sx={{ maxWidth: 300, cursor: "pointer" }}>
