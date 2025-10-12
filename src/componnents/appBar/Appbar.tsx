@@ -14,6 +14,7 @@ const MENU_BUTTONS = [
   { url: "/blog", label: "Blog" },
   { url: "/resources", label: "Resources" },
   { url: "/plans", label: "Plans" },
+  { url: "/video", label: "Video" },
 ];
 
 const Appbar = () => {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { InitColorSchemeScript } from "@mui/material";
+import { Box, InitColorSchemeScript } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import theme from "@/theme";
 import { TopBanner } from "@/componnents/TopBanner";
@@ -30,15 +30,18 @@ export default function RootLayout({
           <ThemeProvider theme={theme}>
             <CssBaseline />
             {/* -- */}
-            <TopBanner />
-            <Appbar />
-            {/* <ModeSwitch /> */}
+            <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+              <TopBanner />
+              <Appbar />
+              {/* <ModeSwitch /> */}
 
-            {/* <Container> */}
-            {children}
-            {/* </Container> */}
-            {/* -- */}
-            <Footer />
+              {/* <Container> */}
+              <Box sx={{ flex: 1 }}>{children}</Box>
+              {/* </Container> */}
+              {/* -- */}
+
+              <Footer />
+            </Box>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
