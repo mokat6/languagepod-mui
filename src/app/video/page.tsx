@@ -3,6 +3,7 @@ import { dbApi } from "@/lib/dbApi";
 import NextLink from "next/link";
 
 export default async function VideosPage() {
+  console.log("Page running, server component, VideosPage. video list");
   const videos = await dbApi.getAllVideos();
 
   return (

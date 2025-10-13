@@ -1,8 +1,11 @@
 import { dbApi } from "@/lib/dbApi";
 import { notFound } from "next/navigation";
 
-export default async function VideoPage({ params }: { params: { id: string } }) {
-  const video = await dbApi.getVideoById(params.id);
+export default async function VideoPage({ params }: { params: Promise<{ id: string }> }) {
+  console.log("Single video page component is running");
+  const { id } = await params;
+  console.log("id > ", id);
+  const video = await dbApi.getVideoById(id);
   if (!video) notFound();
 
   return (
