@@ -1,22 +1,24 @@
-import clientPromise from "@/lib/mongodb";
-import { NextResponse } from "next/server";
+// import clientPromise from "@/lib/mongodb";
+// import { NextResponse } from "next/server";
 
-export async function POST(req: Request) {
-  const { email } = await req.json();
-  if (!email) {
-    return NextResponse.json({ error: "Email required" }, { status: 400 });
-  }
+// TODO: this api route is probably not needed, server action exists
 
-  try {
-    const client = await clientPromise;
-    const db = client.db(process.env.MONGODB_DB);
-    const collection = db.collection("subscribers");
+// export async function POST(req: Request) {
+//   const { email } = await req.json();
+//   if (!email) {
+//     return NextResponse.json({ error: "Email required" }, { status: 400 });
+//   }
 
-    await collection.insertOne({ email, createdAt: new Date() });
+//   try {
+//     const client = await clientPromise;
+//     const db = client.db(process.env.MONGODB_DB);
+//     const collection = db.collection("subscribers");
 
-    return NextResponse.json({ message: "Subscribed successfully!" });
-  } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: "Database error" }, { status: 500 });
-  }
-}
+//     await collection.insertOne({ email, createdAt: new Date() });
+
+//     return NextResponse.json({ message: "Subscribed successfully!" });
+//   } catch (e) {
+//     console.error(e);
+//     return NextResponse.json({ error: "Database error" }, { status: 500 });
+//   }
+// }

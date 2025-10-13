@@ -1,6 +1,6 @@
 // app/actions/subscribe.ts
 "use server";
-import clientPromise from "@/lib/mongodb";
+// import clientPromise from "@/lib/mongodb";
 
 export async function subscribe(email: string) {
   // TODO: fix, maybe do on Supabase;
