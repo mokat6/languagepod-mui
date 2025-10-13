@@ -39,3 +39,4 @@ export default async function VideosPage() {
     </Container>
   );
 }
+export const revalidate = 60;
