@@ -9,8 +9,6 @@ type CountUpProps = {
 function CountUp({ target, duration }: CountUpProps) {
   const [count, setCount] = useState(0);
 
-  console.log("Count UP > ", target, duration);
-
   useEffect(() => {
     const startTime = performance.now();
 
