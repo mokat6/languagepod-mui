@@ -9,7 +9,8 @@ const options = {};
 
 let client;
 let clientPromise: Promise<MongoClient>;
-
+// TODO: if needed fix, gives errors in netlify logs, no errors on localhost. Seems like the error comes from here, can't connect. probably ip restrictions on mongodb.com
+/*
 declare global {
   // allow global `var` declarations
   // eslint-disable-next-line no-var
@@ -30,3 +31,4 @@ if (process.env.NODE_ENV === "development") {
 }
 
 export default clientPromise;
+*/
